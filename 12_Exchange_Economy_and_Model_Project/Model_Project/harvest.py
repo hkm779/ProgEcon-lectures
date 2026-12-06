@@ -21,15 +21,19 @@ class HarvestEconomy:
 
     def demand_B(self, p):
         """Return household B's grain and cloth demands at grain price p."""
-        # Part 2.1: use B's endowment and B's grain expenditure share.
-        # Replace the raise line below with your code.
-        raise NotImplementedError("Complete demand_B for Part 2.1.")
+        income = p * self.grain_B + self.cloth_B
+        grain = self.share_B * income / p
+        cloth = (1 - self.share_B) * income
+        return grain, cloth
 
     def excess_demand(self, p):
         """Return grain and cloth excess demands (demand minus supply)."""
-        # Part 2.1: call both demand methods and subtract the available quantities.
-        # Replace the raise line below with your code.
-        raise NotImplementedError("Complete excess_demand for Part 2.1.")
+        grain_A, cloth_A = self.demand_A(p)
+        grain_B, cloth_B = self.demand_B(p)
+        grain_supply = self.grain_A + self.grain_B
+        cloth_supply = self.cloth_A + self.cloth_B
+        return (grain_A + grain_B - grain_supply,
+                cloth_A + cloth_B - cloth_supply)
 
     def grain_gap(self, p):
         """Return excess demand for grain at price p."""
@@ -44,10 +48,8 @@ class HarvestEconomy:
 
     def utility_A(self, grain, cloth):
         """Return household A's utility from a bundle of grain and cloth."""
-        # Part 2.4: replace the raise line below with your code.
-        raise NotImplementedError("Complete utility_A for Part 2.4.")
+        return grain**self.share_A * cloth**(1 - self.share_A)
 
     def utility_B(self, grain, cloth):
         """Return household B's utility from a bundle of grain and cloth."""
-        # Part 2.4: replace the raise line below with your code.
-        raise NotImplementedError("Complete utility_B for Part 2.4.")
+        return grain**self.share_B * cloth**(1 - self.share_B)
